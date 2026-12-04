@@ -9,3 +9,4 @@ audit.jsonl
 *.app/
 dist/
 rsrc_windows_*.syso
+tgcleaner

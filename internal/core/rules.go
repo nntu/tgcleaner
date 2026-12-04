@@ -88,5 +88,5 @@ func ClassifyMessagesWithKeywords(c Chat, texts []string, keywords []string) Cha
 	return c
 }
 func Eligible(c Chat) bool {
-	return !c.Protected && !c.Pinned && !c.Bot && !c.Self && (c.Category == "deleted" || c.Category == "spam" || c.Category == "suspect")
+	return !c.Protected && !c.Pinned && !c.Bot && !c.Self && (c.Category == "deleted" || c.Category == "spam" || c.Category == "suspect" || c.Category == "normal")
 }

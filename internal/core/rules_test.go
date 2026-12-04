@@ -18,4 +18,10 @@ func TestRules(t *testing.T) {
 	if got := ClassifyMessages(Chat{Contact: true}, []string{"tài xỉu", "nạp tiền"}); got.Category != "normal" {
 		t.Errorf("expected normal for contact, got %s", got.Category)
 	}
+	if !Eligible(Chat{Category: "normal"}) {
+		t.Errorf("expected normal non-protected chat to be eligible for explicit deletion")
+	}
+	if Eligible(Chat{Category: "normal", Pinned: true}) || Eligible(Chat{Category: "protected", Protected: true}) {
+		t.Errorf("expected pinned/protected chat to never be eligible")
+	}
 }
