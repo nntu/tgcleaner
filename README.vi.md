@@ -73,6 +73,12 @@ Thư mục cấu hình `TGCleaner` (`os.UserConfigDir()/TGCleaner`) lưu:
 - **Email**: ngoctuct@gmail.com
 - **GitHub**: https://github.com/nntu
 
+## Miễn trừ trách nhiệm & Quyền riêng tư
+
+- **100% Cục bộ**: TG Cleaner chạy hoàn toàn trên máy của bạn và chỉ kết nối trực tiếp tới máy chủ chính thức của Telegram. Phần mềm **không bao giờ** gửi danh bạ, danh sách chat, nội dung tin nhắn hay thông tin đăng nhập về bất kỳ server riêng nào.
+- **Đọc tin nhắn tạm thời**: Khi bạn xác nhận quét 10 tin nhắn gần nhất (ở mục Xem trước hoặc Lọc 10 tin gần nhất), nội dung chỉ được kiểm tra tạm trên RAM để nhận diện spam/từ khoá nghi ngờ và **hoàn toàn không lưu trữ** xuống ổ đĩa hay file log.
+- **Xoá không thể hoàn tác**: Thao tác xoá lịch sử chat không thể khôi phục. Hãy kiểm tra kỹ trước khi gõ `DELETE`; tác giả không chịu trách nhiệm nếu bạn chọn xoá nhầm.
+
 ## Giấy phép
 
 Phát hành theo giấy phép [MIT License](LICENSE).

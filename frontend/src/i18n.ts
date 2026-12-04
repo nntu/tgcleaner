@@ -97,6 +97,11 @@ export const dict = {
     aboutGithubLabel: 'GitHub',
     aboutLicenseLabel: 'License',
     aboutNote: 'Open-source local Telegram private-chat cleaner. All credentials and sessions stay on your device.',
+    disclaimerTitle: 'Disclaimer & Privacy',
+    disclaimerBody: 'TG Cleaner runs 100% locally on your device and communicates directly with Telegram servers only. It NEVER sends contacts, chats, messages, or credentials to any private/external server. Chat deletion is irreversible—review carefully before confirming; the author is not liable for accidental data loss.',
+    confirmReadTitle: 'Confirm reading recent messages',
+    confirmReadDesc: 'The app will temporarily scan up to 10 recent messages in RAM to check for spam/suspect keywords. Message content is NEVER saved to disk or sent anywhere.',
+    confirmReadProceed: 'Continue',
   },
   vi: {
     subtitle: 'QUẢN LÝ TÀI KHOẢN CỤC BỘ',
@@ -194,5 +199,10 @@ export const dict = {
     aboutGithubLabel: 'GitHub',
     aboutLicenseLabel: 'Giấy phép',
     aboutNote: 'Ứng dụng dọn chat riêng tư Telegram chạy cục bộ. Mọi thông tin đăng nhập và phiên đều lưu trên máy bạn.',
+    disclaimerTitle: 'Miễn trừ trách nhiệm & Quyền riêng tư',
+    disclaimerBody: 'TG Cleaner chạy 100% cục bộ trên máy bạn và chỉ kết nối trực tiếp tới máy chủ Telegram. Phần mềm KHÔNG gửi bất kỳ danh bạ, cuộc trò chuyện, tin nhắn hay thông tin cá nhân nào về server riêng. Việc xoá chat là không thể hoàn tác — hãy kiểm tra kỹ trước khi xác nhận; tác giả không chịu trách nhiệm nếu bạn chọn xoá nhầm.',
+    confirmReadTitle: 'Xác nhận đọc 10 tin nhắn gần nhất',
+    confirmReadDesc: 'Chương trình sẽ quét tạm tối đa 10 tin nhắn gần nhất trên RAM để kiểm tra spam/từ khoá nghi ngờ. Nội dung tin nhắn hoàn toàn KHÔNG được lưu trữ xuống ổ đĩa hay gửi đi đâu.',
+    confirmReadProceed: 'Tiếp tục',
   },
 } as const;

@@ -73,6 +73,12 @@ To switch accounts, click **Disconnect**, quit the app, revoke the session in Te
 - **Email**: ngoctuct@gmail.com
 - **GitHub**: https://github.com/nntu
 
+## Disclaimer & Privacy
+
+- **100% Local**: TG Cleaner runs strictly on your own device and connects directly to official Telegram servers only. It **never** sends contacts, chat lists, message contents, or credentials to any external or private server.
+- **Message Scanning**: When you explicitly confirm reading the last 10 messages (via Preview or Filter last 10 msgs), messages are inspected temporarily in RAM only and are **never** stored on disk or logged.
+- **Irreversible Deletion**: Deleting chat history cannot be undone. Always review selected accounts carefully before typing `DELETE`. The author assumes no liability for accidental data loss.
+
 ## License
 
 Released under the [MIT License](LICENSE).
