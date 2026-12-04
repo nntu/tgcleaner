@@ -95,6 +95,7 @@ export const dict = {
     aboutAuthorLabel: 'Author',
     aboutEmailLabel: 'Email',
     aboutGithubLabel: 'GitHub',
+    aboutLicenseLabel: 'License',
     aboutNote: 'Open-source local Telegram private-chat cleaner. All credentials and sessions stay on your device.',
   },
   vi: {
@@ -191,6 +192,7 @@ export const dict = {
     aboutAuthorLabel: 'Tác giả',
     aboutEmailLabel: 'Email',
     aboutGithubLabel: 'GitHub',
+    aboutLicenseLabel: 'Giấy phép',
     aboutNote: 'Ứng dụng dọn chat riêng tư Telegram chạy cục bộ. Mọi thông tin đăng nhập và phiên đều lưu trên máy bạn.',
   },
 } as const;
