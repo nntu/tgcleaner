@@ -14,13 +14,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install
+      - run: npm ci
         working-directory: frontend
       - run: npm run build
         working-directory: frontend
-      - run: go mod tidy
-      - run: go test ./internal/core
-      - run: go build -o bin/tgcleaner.exe .
+      - run: go test -v ./...
+      - run: go build -ldflags "-H windowsgui" -o bin/tgcleaner.exe .
         if: runner.os == 'Windows'
       - run: go build -o bin/tgcleaner .
         if: runner.os == 'macOS'

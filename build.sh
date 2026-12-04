@@ -17,17 +17,14 @@ fi
 
 npm --prefix frontend run build
 
-LDFLAGS=""
+APP_VER="${APP_VERSION:-$(cat VERSION 2>/dev/null | tr -d '[:space:]' || echo "1.0.0")}"
+LDFLAGS="-X main.appVersion=${APP_VER}"
 if [ -n "${TG_API_ID:-}" ] && [ -n "${TG_API_HASH:-}" ]; then
-  LDFLAGS="-X main.defaultAPIID=${TG_API_ID} -X main.defaultAPIHash=${TG_API_HASH}"
+  LDFLAGS="${LDFLAGS} -X main.defaultAPIID=${TG_API_ID} -X main.defaultAPIHash=${TG_API_HASH}"
 fi
 
 OUT="${OUT:-tgcleaner}"
-if [ -n "$LDFLAGS" ]; then
-  go build -ldflags "$LDFLAGS" -o "$OUT" .
-else
-  go build -o "$OUT" .
-fi
+go build -ldflags "$LDFLAGS" -o "$OUT" .
 
 echo "Built $OUT"
 

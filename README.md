@@ -1,23 +1,49 @@
 # TG Cleaner
 
-Go + Wails v3 + Svelte 5 + gotd/td. Desktop-first local Telegram private-chat manager, no external backend.
+> **Language / Ngôn ngữ:** English | [Tiếng Việt](README.vi.md)
+
+**TG Cleaner** is a desktop-first, local Telegram private-chat cleaner built with **Go + Wails v3 + Svelte 5 + gotd/td** (no external backend).
+
+## Purpose
+
+Over time, personal Telegram accounts accumulate "junk" and spam private chats — deleted accounts, scam/fake accounts, and unsolicited messages (gambling, top-up/deposit promos, fake job offers, crypto airdrops). **TG Cleaner** helps you quickly identify, review, whitelist, and safely remove those unwanted private chats from your own chat history while strictly protecting groups, channels, bots, contacts, pinned chats, and whitelisted accounts.
+
+## Features
+
+- **Flexible Login**:
+  - **QR Code (Recommended)** via Telegram mobile (*Settings → Devices → Link Desktop Device*), with 2FA password support.
+  - **Phone + OTP** fallback.
+  - **Auto-reconnect** when `session.json` and saved/default credentials exist.
+- **Prioritized Scan & Filtering**:
+  - **Scan chats**: Scans main and archived folders for private user dialogs (`PeerUser` only) and sorts results by priority (`deleted` → `spam` → `suspect` → `normal` → `protected`).
+  - **On-demand 10-message preview**: Click any row to view its last 10 messages (held in memory only, never logged) and automatically flag gambling/top-up keywords.
+  - **Filter last 10 msgs**: Batch-checks the last 10 incoming messages of non-contact `normal` chats with rate-limit pacing.
+  - **Custom Keywords**: Add, remove, or reset suspect keywords directly in the UI (persisted in `keywords.json`).
+- **Safe Deletion**:
+  - Header **Check all** checkbox or **Select candidates** for eligible chats (`deleted`, `spam`, `suspect`).
+  - **Protect** adds accounts to per-account whitelist (`whitelist_<accountID>.json`).
+  - **Clean selected** requires typing `DELETE`, re-validates eligibility on the server right before deleting, optionally blocks active accounts, and deletes local history only (`Revoke: false`).
+  - Cancellable `FLOOD_WAIT` retry, pacing delays, **Cancel operation**, and `audit.jsonl` tracking (`started` / `deleted` / `failed`).
+- **Bilingual UI & Diagnostics**:
+  - Instant **English / Vietnamese (`EN` / `VI`)** switcher.
+  - Built-in **API ID & Hash Guide** and **Error logs** viewer (`errors.log`, safe metadata only — no OTP, 2FA, session, or message text).
 
 ## Build from source
 
 Install Go 1.26+, Node 22+, and native Wails prerequisites (Xcode Command Line Tools on macOS; WebView2 and required compiler tooling on Windows).
 
 ### Quick build scripts
-- **macOS / Linux**:
+- **macOS / Linux** (builds `tgcleaner`, packages `TG Cleaner.app` with `AppIcon.icns`, and runs `codesign`):
   ```sh
   ./build.sh
   ```
-- **Windows (PowerShell)**:
+- **Windows (PowerShell)** (embeds `appicon.ico` + version metadata via `go-winres`, builds `tgcleaner.exe`, and optionally signs):
   ```powershell
   .\build.ps1
   ```
 
 ### Optional built-in API credentials
-By default, users can enter their own `API ID` and `API Hash` from https://my.telegram.org (saved locally after first login). To embed default app credentials at build time (so users can scan the QR code immediately):
+By default, users enter their own `API ID` and `API Hash` from https://my.telegram.org (saved locally after first login). To embed default app credentials at build time:
 1. Copy `.env.example` to `.env` (gitignored) and fill in `TG_API_ID` and `TG_API_HASH` — `build.sh` and `build.ps1` load `.env` automatically, **or**
 2. Pass them via environment variables when building:
    ```sh
@@ -29,37 +55,26 @@ By default, users can enter their own `API ID` and `API Hash` from https://my.te
 go test -v ./...
 ```
 
-## Usage
-
-1. **Connect**:
-   - **QR Code (Recommended)**: Generate a QR code and scan it in Telegram mobile (*Settings → Devices → Link Desktop Device*). Supports 2FA password prompt.
-   - **Phone + OTP**: Fallback login with international phone number, login code, and optional 2FA password.
-   - **Auto-reconnect**: Reuses saved `session.json` and credentials on startup, or click **Reconnect saved session**.
-2. **Scan & Review**:
-   - **Scan chats**: Scans main and archived folders for private user dialogs (`PeerUser` only; never groups, channels, bots, self, pinned, or whitelisted chats) and sorts results by priority (`deleted` → `spam` → `suspect` → `normal` → `protected`).
-   - **Preview (last 10 messages)**: Click any account row to load its last 10 messages on demand (held in memory only, never logged). Non-contact chats containing gambling or top-up/deposit keywords are flagged as `suspect`.
-   - **Filter last 10 msgs**: Batch-scans the last 10 incoming messages of non-contact `normal` chats with rate-limit pacing.
-   - Both scan and delete operations can be cancelled mid-flight via **Cancel operation**.
-3. **Protect & Clean**:
-   - Use the header **Check all** checkbox or **Select candidates** to select eligible chats (`deleted`, `spam`, `suspect`).
-   - **Protect** adds selected IDs to the account-scoped whitelist (`whitelist_<accountID>.json`).
-   - **Clean selected** requires typing `DELETE`. Before deleting, the server re-checks eligibility (including last 10 messages for `suspect` chats), optionally blocks active accounts, and deletes local chat history only (`Revoke: false`).
-   - Respects Telegram `FLOOD_WAIT` with cancellable retry and pacing delays; logs `started`, `deleted`, and `failed` statuses (without message text or secrets) to `audit.jsonl`.
-
 ## Local storage & security
 
 The local config directory `TGCleaner` (`os.UserConfigDir()/TGCleaner`) stores:
 - `session.json` — Telegram session (plaintext in MVP; keep private on a trusted machine).
 - `config.json` — saved `api_id` and `api_hash` (`0600` permissions).
 - `whitelist_<accountID>.json` — per-account protected chat IDs (falls back to legacy `whitelist.json` if present).
+- `keywords.json` — custom suspect keywords.
 - `audit.jsonl` — deletion audit log (`id`, `status`, `error`, `time`).
+- `errors.log` — safe error log for troubleshooting.
 
 To switch accounts, click **Disconnect**, quit the app, revoke the session in Telegram Devices if needed, and remove `session.json`.
 
-## Verification & remaining roadmap
+## Author
 
-- Verified: frontend production build (`vite build`), Go unit tests (`go test -v ./...` for `tgcleaner` and `tgcleaner/internal/core`), and macOS binary build (`./build.sh`).
-- Not yet run in this environment: Windows `build.ps1` execution and live end-to-end deletion tests against a Telegram test account.
-- Remaining before public distribution: encrypted session / OS credential storage, SQLite storage, virtualized table scrolling, native installers/code signing, and mocked Telegram transport integration tests.
+- **Name**: Nguyễn Ngọc Tú
+- **Email**: ngoctuct@gmail.com
+- **GitHub**: https://github.com/nntu
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 References: https://v3.wails.io/quick-start/first-app/ ; https://gotd.dev/docs/authentication/user/ ; https://pkg.go.dev/github.com/gotd/td/telegram/query/dialogs

@@ -8,6 +8,7 @@ import (
 // defaultAPIID and defaultAPIHash can be injected at build time via
 // -ldflags "-X main.defaultAPIID=... -X main.defaultAPIHash=..." (e.g. from .env).
 var (
+	appVersion     = "1.0.0"
 	defaultAPIID   string
 	defaultAPIHash string
 )

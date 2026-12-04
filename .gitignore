@@ -7,4 +7,5 @@ whitelist.json
 audit.jsonl
 .env
 *.app/
+dist/
 rsrc_windows_*.syso

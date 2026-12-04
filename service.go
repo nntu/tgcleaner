@@ -29,6 +29,7 @@ type State struct {
 	Phase                 string      `json:"phase"`
 	Message               string      `json:"message"`
 	Account               string      `json:"account"`
+	Version               string      `json:"version"`
 	QRImage               string      `json:"qrImage"`
 	HasSavedConfig        bool        `json:"hasSavedConfig"`
 	HasDefaultCredentials bool        `json:"hasDefaultCredentials"`
@@ -66,7 +67,7 @@ func newCleaner() *CleanerService {
 	if e = os.MkdirAll(d, 0700); e != nil {
 		panic(e)
 	}
-	s := &CleanerService{dir: d, state: State{Phase: "offline", Chats: []core.Chat{}}, allow: map[string]bool{}}
+	s := &CleanerService{dir: d, state: State{Phase: "offline", Version: appVersion, Chats: []core.Chat{}}, allow: map[string]bool{}}
 	if b, e := os.ReadFile(filepath.Join(d, "whitelist.json")); e == nil {
 		if e = json.Unmarshal(b, &s.allow); e != nil {
 			panic(e)

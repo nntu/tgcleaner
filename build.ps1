@@ -30,7 +30,8 @@ if (Get-Command go-winres -ErrorAction SilentlyContinue) {
     go run github.com/tc-hib/go-winres@latest make --in build\winres\winres.json
 }
 
-$ldflags = @("-H", "windowsgui")
+$appVer = if ($env:APP_VERSION) { $env:APP_VERSION } elseif (Test-Path "VERSION") { (Get-Content "VERSION" -Raw).Trim() } else { "1.0.0" }
+$ldflags = @("-H", "windowsgui", "-X", "main.appVersion=$appVer")
 if ($env:TG_API_ID -and $env:TG_API_HASH) {
     $ldflags += "-X", "main.defaultAPIID=$($env:TG_API_ID)"
     $ldflags += "-X", "main.defaultAPIHash=$($env:TG_API_HASH)"
