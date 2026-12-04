@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)"/>
+  <!-- Paper plane -->
+  <path d="M235 505 L775 280 C802 269 826 293 818 320 L706 742 C698 770 663 779 641 760 L495 636 L418 710 C402 725 376 714 376 692 L376 588 L242 544 C214 535 212 515 235 505 Z" fill="url(#wing)"/>
+  <path d="M376 588 L735 340 L495 636 Z" fill="#bae6fd" opacity="0.85"/>
+  <!-- Sparkle / clean badge -->
+  <circle cx="760" cy="760" r="126" fill="#0f172a" opacity="0.2"/>
+  <circle cx="752" cy="752" r="114" fill="#10b981"/>
+  <path d="M752 676 L770 734 L828 752 L770 770 L752 828 L734 770 L676 752 L734 734 Z" fill="#ffffff"/>
+</svg>
